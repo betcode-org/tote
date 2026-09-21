@@ -1,3 +1,6 @@
+from .apiclient import APIClient
+
+
 __title__ = "tote"
 __description__ = "Lightweight python wrapper for tote API"
 __url__ = "https://github.com/betcode-org/tote"

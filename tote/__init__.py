@@ -1,3 +1,4 @@
+from .hubclient import HubClient
 from .apiclient import APIClient
 
 

@@ -6,7 +6,7 @@
 
 # tote
 
-Lightweight pythonic wrapper for [tote]([https://docs.developer.betfair.com/display/1smk3cen4v3lu3yomq5qye0ni](https://developers.services.tote.co.uk/getting-started/introduction/)) 
+Lightweight pythonic wrapper for [tote](https://developers.services.tote.co.uk/getting-started/introduction/)
 
 [join betcode slack group](https://join.slack.com/t/betcode-org/shared_invite/zt-2uer9n451-w1QOehxDcG_JXqQfjoMvQA)
 
@@ -16,4 +16,14 @@ Currently tested on Python 3.9, 3.10, 3.11, 3.12, 3.13 and 3.14.
 
 ```bash
 $ pip install tote-betting
+```
+
+
+Usage
+
+```python
+from tote import HubClient
+
+client = HubClient(api_key="api_key")
+print(client.customer())
 ```

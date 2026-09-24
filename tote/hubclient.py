@@ -72,9 +72,9 @@ class HubClient:
         return self._make_request(query)
 
     def _make_request(self, query):
-        response = self.session.post(self.api_uri, data=query, headers=self.headers)
-        print(response)
-        print(response.content)
+        payload = {"query": query}
+        response = self.session.post(self.api_uri, json=payload, headers=self.headers)
+        print(response, response.content)
         return response.json()
 
     @property

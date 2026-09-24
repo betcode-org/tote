@@ -8,10 +8,18 @@ class APIClient:
         lambda: "https://api.production.racing.tote.co.uk",
     )
 
-    def __init__(self, username: str, password: str, api_key: str = "", api: str = ""):
+    def __init__(
+        self,
+        username: str,
+        password: str,
+        api_key: str = "",
+        api: str = "",
+        token: str = "",
+    ):
         self.username = username
         self.password = password
         self.api_key = api_key
+        self.token = token
         self.api_uri = self.API_URLS[api]
         self.session = requests.Session()
 
@@ -43,22 +51,36 @@ class APIClient:
         else:
             raise NotImplementedError()
 
-    def get_bets(self, settled: bool = False):
+    def get_bets(self, settled: bool = False, date: str = ""):
         params = {"settled": settled}
         return self._make_get_request(f"bet/bets", params=params)
 
-    def place_bets(self):
-        pass
+    def place_bets(self, bets: list):
+        payload = {
+            "bets": bets,
+            "multibets": [],
+            "totalStake": sum(i["stake"] for i in bets),
+            "platformSource": 2,
+        }
+        return self._make_post_request(f"bet/place", payload=payload)
 
     def place_bets_async(self):
         pass
 
-    def customer(self):
-        pass
+    def user(self):
+        # params = {"settled": settled}
+        return self._make_get_request(f"account/user")
 
-    def _make_post_request(self, endpoint, payload=None):
+    def _make_post_request(self, endpoint, payload=None, params=None):
+        if params is None:
+            params = {"key": self.api_key}
+        else:
+            params["key"] = self.api_key
         response = self.session.post(
-            f"{self.api_uri}/{endpoint}", json=payload, headers=self.headers
+            f"{self.api_uri}/{endpoint}",
+            json=payload,
+            params=params,
+            headers=self.headers,
         )
         return response.json()
 
@@ -76,9 +98,6 @@ class APIClient:
     def headers(self) -> dict:
         return {
             "Accept": "*/*",
-            "Content-Type": "application/json",
-        }
-        return {
-            "Authorization": f"Api-Key {self.api_key}" if self.api_key else None,
+            "Authorization": f"Bearer {self.token}" if self.token else None,
             "Content-Type": "application/json",
         }

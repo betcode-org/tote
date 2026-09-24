@@ -161,7 +161,7 @@ class HubClient:
         return self._make_request(query)
 
     def get_product(self, product_id: str) -> Optional[dict]:
-        nodes = self.get_products(id=product_id)["nodes"]
+        nodes = self.get_products(id=product_id)["products"]["nodes"]
         return nodes[0] if nodes else None
 
     def get_bets(

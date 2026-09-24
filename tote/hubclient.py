@@ -338,9 +338,12 @@ class HubClient:
         if variables:
             payload["variables"] = variables
 
-        response = self.session.post(
-            self.api_uri, json=payload, headers=self.headers, timeout=self.timeout
-        )
+        try:
+            response = self.session.post(
+                self.api_uri, json=payload, headers=self.headers, timeout=self.timeout
+            )
+        except requests.RequestException as e:
+            raise ToteAPIError(f"Request failed: {e}") from e
 
         try:
             body = response.json()

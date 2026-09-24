@@ -7,6 +7,8 @@ from typing import Any, Dict, Iterable, List, Optional
 from .exceptions import ToteAPIError
 from .utils import Enum
 
+ENUM_ARGS = {"betType", "betTypes", "sellingStatus", "currencyCode"}
+
 
 class HubClient:
 
@@ -268,6 +270,14 @@ class HubClient:
     def _place(
         self, mutation: str, bets: Iterable[dict], ticket_id: Optional[str]
     ) -> dict:
+        if isinstance(bets, dict):
+            bets = [bets]
+        variables = {
+            "input": {
+                "ticketId": ticket_id or f"ticket-{uuid.uuid4()}",
+                "bets": list(bets),
+            }
+        }
         query = f"""
         mutation PlaceBets($input: PlaceBetsInput!) {{
             {mutation}(input: $input) {{
@@ -289,12 +299,6 @@ class HubClient:
             }}
         }}
         """
-        variables = {
-            "input": {
-                "ticketId": ticket_id or f"ticket-{uuid.uuid4()}",
-                "bets": list(bets),
-            }
-        }
         return self._make_request(query, variables)
 
     def customer(self):
@@ -363,8 +367,12 @@ class HubClient:
         for key, value in args.items():
             if value is None:
                 continue
-            if isinstance(value, Enum):
-                rendered = str(value)
+            if key in ENUM_ARGS:
+                rendered = (
+                    "[" + ", ".join(str(v) for v in value) + "]"
+                    if isinstance(value, (list, tuple))
+                    else str(value)
+                )
             elif isinstance(value, bool):
                 rendered = "true" if value else "false"
             elif isinstance(value, (int, float)):

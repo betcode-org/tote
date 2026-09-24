@@ -35,7 +35,9 @@ class ArgsTest(unittest.TestCase):
         self.assertEqual(self.args({"first": 10, "last": None}), "(first: 10)")
 
     def test_string_quoted(self):
-        self.assertEqual(self.args({"venue": "KEMPTON PARK"}), '(venue: "KEMPTON PARK")')
+        self.assertEqual(
+            self.args({"venue": "KEMPTON PARK"}), '(venue: "KEMPTON PARK")'
+        )
 
     def test_int(self):
         self.assertEqual(self.args({"first": 250}), "(first: 250)")
@@ -123,7 +125,10 @@ class MakeRequestTest(unittest.TestCase):
 class BuildBetTest(unittest.TestCase):
     def setUp(self):
         self.legs = [
-            {"productLegId": "leg-1", "selections": [{"productLegSelectionID": "sel-1"}]}
+            {
+                "productLegId": "leg-1",
+                "selections": [{"productLegSelectionID": "sel-1"}],
+            }
         ]
 
     def test_structure(self):

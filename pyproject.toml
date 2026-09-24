@@ -44,7 +44,7 @@ Repository = "https://github.com/betcode-org/tote.git"
 Changelog = "https://github.com/betcode-org/tote/blob/master/HISTORY.rst"
 
 [tool.hatch.version]
-path = "tote/__version__.py"
+path = "tote/__init__.py"
 
 [tool.hatch.build.targets.sdist]
 include = [

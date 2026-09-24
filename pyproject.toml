@@ -53,3 +53,6 @@ include = [
     "/README.md",
     "/tests",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["tote"]

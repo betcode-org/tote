@@ -17,7 +17,8 @@ class HubClient:
         playground="https://playground.edge.tote.digital/partner/gateway/test/graphql/",
     )
 
-    def __init__(self, api_key: str, api: str = None, timeout: float = 30.0):
+    def __init__(self, username: str, api_key: str, api: str = None, timeout: float = 30.0):
+        self.username = username
         self.api_key = api_key
         self.api_uri = self.API_URLS[api]
         self.timeout = timeout

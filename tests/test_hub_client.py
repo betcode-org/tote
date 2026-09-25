@@ -7,9 +7,10 @@ from tote.hubclient import HubClient
 
 class HubClientInitTest(unittest.TestCase):
     def setUp(self):
-        self.client = HubClient("test-key")
+        self.client = HubClient("username", "test-key")
 
     def test_init(self):
+        self.assertEqual(self.client.username, "username")
         self.assertEqual(self.client.api_key, "test-key")
         self.assertIsNotNone(self.client.api_uri)
 
@@ -71,7 +72,7 @@ class ArgsTest(unittest.TestCase):
 
 class MakeRequestTest(unittest.TestCase):
     def setUp(self):
-        self.client = HubClient("test-key")
+        self.client = HubClient("username", "test-key")
 
     def _response(self, status_code=200, json_data=None):
         response = mock.Mock()
@@ -172,7 +173,7 @@ class BuildBetTest(unittest.TestCase):
 
 class PlaceBetsTest(unittest.TestCase):
     def setUp(self):
-        self.client = HubClient("test-key")
+        self.client = HubClient("username", "test-key")
         self.bet = {
             "betId": "bet-1",
             "productId": "prod-1",
@@ -223,7 +224,7 @@ class QueryBuilderTest(unittest.TestCase):
     """The query builders should pass their filters through to the request."""
 
     def setUp(self):
-        self.client = HubClient("test-key")
+        self.client = HubClient("username", "test-key")
 
     @mock.patch("tote.hubclient.HubClient._make_request")
     def test_get_products_filters(self, mock_request):

@@ -129,6 +129,7 @@ class HubClient:
                              legs {{
                                  nodes {{
                                      id
+                                     placeTerms {{ numberOfPlaces }}
                                      event {{
                                          id
                                          name

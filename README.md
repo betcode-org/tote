@@ -24,6 +24,6 @@ Usage
 ```python
 from tote import HubClient
 
-client = HubClient(api_key="api_key")
+client = HubClient(username="test@test.co.uk", api_key="api_key")
 print(client.customer())
 ```

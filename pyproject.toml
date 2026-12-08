@@ -27,7 +27,7 @@ dynamic = ["version"]
 
 [project.optional-dependencies]
 test = [
-    "black==25.9.0",
+    "black==26.10.1",
     "coverage",
     "mkdocs",
     "mkdocs-material",

@@ -3,6 +3,14 @@
 Release History
 ---------------
 
+0.3.0 (2026-12-08)
++++++++++++++++++++
+
+**Improvements**
+
+- public release
+- pypi integration
+
 0.2.1 (2026-10-13)
 +++++++++++++++++++
 

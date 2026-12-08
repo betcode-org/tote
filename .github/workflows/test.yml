@@ -38,3 +38,36 @@ jobs:
       run: |
         coverage run -m unittest discover
         coverage report
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: deploy
+    if: github.ref == 'refs/heads/master'
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v2
+      with:
+        python-version: 3.9
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+
+    - name: Build package and docs
+      run: |
+        python -m build
+        twine check dist/*
+
+    - name: Publish
+      run: |
+        git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git config --local user.name "GitHub Action"
+        twine upload dist/*
+      env:
+        TWINE_USERNAME: __token__
+        TWINE_PASSWORD: ${{ secrets.PYPI_TOKEN }}
